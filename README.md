@@ -12,21 +12,21 @@ Projeto de Iniciação Científica (PIBIT/CEUB, 2025-2026). Compara modelos clá
 
 ```
 .
-├── src/                      # Pipeline de dados e features (Mosqlimate/InfoDengue)
+├── src/                            # Pipeline de dados e features (Mosqlimate/InfoDengue)
 │   ├── dados_mosqlimate.py         # coleta via API (urllib)
 │   ├── feature_engineering.py      # construção de features + splits temporais
 │   ├── predict.py / submissao_mosqlimate.py
-├── utils_qml.py              # métricas (WIS), plots, validação de pipeline
-├── notebooks/                # ESTUDO PRINCIPAL (cenários C1/C2/C3)
-│   ├── Fase0a_RF · Fase0b_XGBoost           # clássicos
+├── utils_qml.py                    # métricas (WIS), plots, validação de pipeline
+├── notebooks/                      # ESTUDO PRINCIPAL (cenários C1/C2/C3)
+│   ├── Fase0a_RF · Fase0b_XGBoost  # clássicos
 │   ├── Fase1_VQR_AngleEmbedding · Fase2_VQR_ReUploading
 │   ├── Fase3_QSVM · Fase4a_QRC · Fase4b_QLSTM · Fase4c_LSTM
 │   └── Fase5_Dengue_QAE_AnomalyDetector     # detector de anomalia (QAE)
-├── ensembles/                # RF+XGBoost, regime QSVM→RF, SARIMA baseline
-├── hardware/                 # Execução em QPU IBM (VQR)
-├── estudo_IMDC_janelas/      # ESTUDO-SATÉLITE: réplica nas janelas oficiais do 2º IMDC
+├── ensembles/                      # RF+XGBoost, regime QSVM→RF, SARIMA baseline
+├── hardware/                       # Execução em QPU IBM (VQR)
+├── estudo_IMDC_janelas/            # ESTUDO-SATÉLITE: réplica nas janelas oficiais do 2º IMDC
 │   ├── notebooks/ (01–05) · modelos_imdc.py · imdc_splits.py · resultados/
-├── figuras/                  # Figuras do relatório
+├── figuras/                        # Figuras do relatório
 ├── scripts/baixar_dados_infodengue.py   # baixa os dados brutos grandes (FTP)
 ├── environment.yml · requirements.txt   # ambiente reprodutível
 ├── DATA_AVAILABILITY.md · CITATION.cff · LICENSE
