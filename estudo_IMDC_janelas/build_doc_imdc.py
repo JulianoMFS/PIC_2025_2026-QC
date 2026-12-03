@@ -12,7 +12,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(AQUI, "resultados"); FIG = os.path.join(AQUI, "figuras")
 OUT = os.path.join(AQUI, "Estudo_IMDC_janelas.docx")
-DESK = r"C:/Users/julia/OneDrive/Área de Trabalho/2026_07_17-Estudo_IMDC_janelas.docx"
+# Optional extra copy of the report: set the IMDC_COPIAR_PARA environment variable to a
+# file path to receive a copy. Unset (the default) = no copy is made.
+DESK = os.environ.get("IMDC_COPIAR_PARA", "")
 
 ORDEM = [("Clássicos", ["RF", "XGBoost", "LSTM", "SARIMA", "EnsRFXGB"]),
          ("Quânticos", ["QRC", "QSVM", "VQR_ReUp", "VQR_Angle", "QLSTM"]),
@@ -131,6 +133,8 @@ def main():
 
     doc.save(OUT)
     try:
+        if not DESK:
+            raise RuntimeError("IMDC_COPIAR_PARA not set; no extra copy made")
         import shutil; shutil.copy(OUT, DESK); print("copiado p/ Área de Trabalho:", DESK)
     except Exception as e:
         print("aviso copia:", e)

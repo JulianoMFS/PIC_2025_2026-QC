@@ -12,7 +12,9 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO = r"C:/Users/julia/OneDrive/Área de Trabalho/PIBIT/Experimentos/Relatorio_Final_IC"
+# Repository root, found relative to this file (this file lives in estudo_IMDC_janelas/),
+# so the code runs on any computer without editing paths.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "src")); sys.path.insert(0, REPO)
 from utils_qml import metricas
 from imdc_splits import DESCRICAO

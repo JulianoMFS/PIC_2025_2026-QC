@@ -12,7 +12,9 @@ Janelas (DF, extraídas de preds_2nd_sprint_update.csv do repositório oficial):
 import os, sys, json
 import numpy as np
 
-REPO = r"C:/Users/julia/OneDrive/Área de Trabalho/PIBIT/Experimentos/Relatorio_Final_IC"
+# Repository root, found relative to this file (this file lives in estudo_IMDC_janelas/),
+# so the code runs on any computer without editing paths.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AQUI = os.path.join(REPO, "estudo_IMDC_janelas")
 sys.path.insert(0, os.path.join(REPO, "src")); sys.path.insert(0, REPO)
 from feature_engineering import construir_features
